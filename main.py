@@ -12,6 +12,9 @@
 #Swap Attempts: 1953(A), 1652(B)
 #Random Seed: 1484
 
+import random
+import math
+
 # T1 - Load and clean dataset
 
 edges = set()
@@ -374,9 +377,6 @@ print("\nT4 completed successfully!")
 
 
 
-
-import random
-
 # T5 - Degree-Preserving Randomization
 
 # Computing in-degree and out-degree for every node
@@ -464,3 +464,90 @@ print("\nT5 - RANDOMIZATION VERIFICATION")
 print("Department A randomized edges:", len(rand_edges_A))
 print("Department B randomized edges:", len(rand_edges_B))
 print("T5 degree-preservation checks passed!")
+
+
+
+# T6 - Compute Z-Scores
+
+# Compute Z-scores for all 13 triad classes against the null model
+def compute_z_scores(nodes, real_edges, real_counts, num_networks, swap_mult, base_seed):
+
+    attempts = swap_mult * len(real_edges)
+
+    # Store triad counts across all random networks for each class 1 to 13
+    random_counts = {}
+
+    for class_number in range(1, 14):
+        random_counts[class_number] = []
+
+    # Generate random networks and count triads in each
+    for net_index in range(num_networks):
+
+        # Use base_seed + net_index so every random network is distinct and reproducible
+        rand_edges = randomize(real_edges, attempts, base_seed + net_index)
+
+        counts = count_triads(nodes, rand_edges)
+
+        for class_number in range(1, 14):
+            random_counts[class_number].append(counts[class_number])
+
+    # Calculate mean, population standard deviation, and Z-score for each class
+    z_scores = {}
+
+    for class_number in range(1, 14):
+
+        values = random_counts[class_number]
+
+        mean = sum(values) / num_networks
+
+        # Population standard deviation (divide by N, as specified in Section 3)
+        variance = sum((x - mean) ** 2 for x in values) / num_networks
+        std_dev = math.sqrt(variance)
+
+        if std_dev == 0:
+            z_scores[class_number] = 0.0
+        else:
+            z_scores[class_number] = (real_counts[class_number] - mean) / std_dev
+
+    return z_scores
+
+
+# Compute Z-scores for Department A (Department 13)
+department_A_z_scores = compute_z_scores(
+    department_A_nodes,
+    department_A_edges,
+    department_A_counts,
+    random_networks,
+    swap_multiplier,
+    random_seed
+)
+
+# Compute Z-scores for Department B (Department 16)
+department_B_z_scores = compute_z_scores(
+    department_B_nodes,
+    department_B_edges,
+    department_B_counts,
+    random_networks,
+    swap_multiplier,
+    random_seed
+)
+
+
+# Display T6 results
+print("\nT6 - Z-SCORES (R =", R, ")")
+
+print("\nDepartment A:", department_A)
+print("Class\tZ-Score")
+
+for class_number in range(1, 14):
+    print(f"{class_number}\t{department_A_z_scores[class_number]:.4f}")
+
+
+print("\nDepartment B:", department_B)
+print("Class\tZ-Score")
+
+for class_number in range(1, 14):
+    print(f"{class_number}\t{department_B_z_scores[class_number]:.4f}")
+
+
+print("\nT6 completed successfully!")
