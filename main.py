@@ -1,4 +1,17 @@
 
+#Group Members:
+#Talha Bin Nasir (23i-0830)
+#Muhammad Aqib Qureshi (23i-0654)
+
+#R = 830 + 654 = 1484
+#Pair Index = 154 (Ranks 11 and 12)
+#Department A: 13(26 nodes, 279 edges)
+#Department B: 16(25 nodes, 236 edges)
+#Random Networks: 47
+#Swap Multiplier: 7
+#Swap Attempts: 1953(A), 1652(B)
+#Random Seed: 1484
+
 # T1 - Load and clean dataset
 
 edges = set()
@@ -356,3 +369,98 @@ for class_number in range(1, 14):
 
 
 print("\nT4 completed successfully!")
+
+
+
+
+
+
+import random
+
+# T5 - Degree-Preserving Randomization
+
+# Computing in-degree and out-degree for every node
+def get_degrees(nodes, graph_edges):
+
+    in_degrees = {}
+    out_degrees = {}
+
+    for node in nodes:
+        in_degrees[node] = 0
+        out_degrees[node] = 0
+
+    for u, v in graph_edges:
+        out_degrees[u] += 1
+        in_degrees[v] += 1
+
+    return in_degrees, out_degrees
+
+# Generate one randomized graph using double-edge swaps
+def randomize(edges, attempts, seed):
+
+    rng = random.Random(seed)
+
+    # Maintain both a list (for fast uniform indexing) and a set (for O(1) lookup)
+    edge_list = list(edges)
+    edge_set = set(edges)
+
+    num_edges = len(edge_list)
+
+    for _ in range(attempts):
+
+        # Pick two distinct edges (a, b) and (c, d) uniformly at random
+        idx1, idx2 = rng.sample(range(num_edges), 2)
+
+        a, b = edge_list[idx1]
+        c, d = edge_list[idx2]
+
+        # Reject if swap creates self-loops or duplicate edges
+        if a == d or c == b or (a, d) in edge_set or (c, b) in edge_set:
+            continue
+
+        # Replace (a, b) and (c, d) with (a, d) and (c, b)
+        edge_set.remove((a, b))
+        edge_set.remove((c, d))
+
+        edge_set.add((a, d))
+        edge_set.add((c, b))
+
+        edge_list[idx1] = (a, d)
+        edge_list[idx2] = (c, b)
+
+    return edge_set
+
+# Test T5 on Department A
+orig_in_A, orig_out_A = get_degrees(department_A_nodes, department_A_edges)
+
+rand_edges_A = randomize(
+    department_A_edges,
+    swap_multiplier * len(department_A_edges),
+    random_seed
+)
+
+rand_in_A, rand_out_A = get_degrees(department_A_nodes, rand_edges_A)
+
+assert orig_in_A == rand_in_A
+assert orig_out_A == rand_out_A
+
+# Test T5 on Department B
+orig_in_B, orig_out_B = get_degrees(department_B_nodes, department_B_edges)
+
+rand_edges_B = randomize(
+    department_B_edges,
+    swap_multiplier * len(department_B_edges),
+    random_seed
+)
+
+rand_in_B, rand_out_B = get_degrees(department_B_nodes, rand_edges_B)
+
+assert orig_in_B == rand_in_B
+assert orig_out_B == rand_out_B
+
+# Display T5 verification results
+print("\nT5 - RANDOMIZATION VERIFICATION")
+
+print("Department A randomized edges:", len(rand_edges_A))
+print("Department B randomized edges:", len(rand_edges_B))
+print("T5 degree-preservation checks passed!")
