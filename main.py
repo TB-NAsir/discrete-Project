@@ -14,6 +14,7 @@
 
 import random
 import math
+import matplotlib.pyplot as plt
 
 # T1 - Load and clean dataset
 
@@ -511,7 +512,6 @@ def compute_z_scores(nodes, real_edges, real_counts, num_networks, swap_mult, ba
 
     return z_scores
 
-
 # Compute Z-scores for Department A (Department 13)
 department_A_z_scores = compute_z_scores(
     department_A_nodes,
@@ -532,7 +532,6 @@ department_B_z_scores = compute_z_scores(
     random_seed
 )
 
-
 # Display T6 results
 print("\nT6 - Z-SCORES (R =", R, ")")
 
@@ -542,12 +541,56 @@ print("Class\tZ-Score")
 for class_number in range(1, 14):
     print(f"{class_number}\t{department_A_z_scores[class_number]:.4f}")
 
-
 print("\nDepartment B:", department_B)
 print("Class\tZ-Score")
 
 for class_number in range(1, 14):
     print(f"{class_number}\t{department_B_z_scores[class_number]:.4f}")
 
-
 print("\nT6 completed successfully!")
+
+
+
+# T7 - Grouped Bar Chart of Z-Scores
+
+classes = list(range(1, 14))
+z_vals_A = [department_A_z_scores[k] for k in classes]
+z_vals_B = [department_B_z_scores[k] for k in classes]
+
+x = list(range(len(classes)))
+width = 0.38
+
+fig, ax = plt.subplots(figsize=(11, 5.5))
+
+ax.bar(
+    [pos - width / 2 for pos in x],
+    z_vals_A,
+    width,
+    label=f"Department {department_A} (A)"
+)
+
+ax.bar(
+    [pos + width / 2 for pos in x],
+    z_vals_B,
+    width,
+    label=f"Department {department_B} (B)"
+)
+
+# Dashed lines at Z = +2 (motif) and Z = -2 (anti-motif)
+ax.axhline(2, color="red", linestyle="--", linewidth=1.2, label="Motif threshold (Z = +2)")
+ax.axhline(-2, color="blue", linestyle="--", linewidth=1.2, label="Anti-motif threshold (Z = -2)")
+ax.axhline(0, color="black", linewidth=0.8)
+
+ax.set_xlabel("Triad Class (1-13)")
+ax.set_ylabel("Z-Score")
+ax.set_title(f"Network Motif Z-Scores: Department {department_A} vs Department {department_B} (R = {R})")
+ax.set_xticks(x)
+ax.set_xticklabels(classes)
+ax.legend()
+ax.grid(axis="y", linestyle=":", alpha=0.5)
+
+plt.tight_layout()
+plt.savefig(f"motif_zscores_R{R}.png", dpi=300)
+plt.show()
+
+
