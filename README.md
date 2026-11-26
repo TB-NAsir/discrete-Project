@@ -20,10 +20,6 @@ Seed = 1484
 We need to install matplotlib (`pip install matplotlib`), put our dataset files in `data/`, and run `python main.py`.
 Outputs will be printed in the terminal and the chart is saved as `motif_zscores_R1484.png`.
 
-## T3 Hand-Worked Example
-
-![T3 Hand-Worked Example](t3_hand_example.jpg)
-
 ## Results (T4 & T6)
 
 | Class | Code | Dept 13 Count | Dept 13 Z | Dept 16 Count | Dept 16 Z |
@@ -55,5 +51,7 @@ Worked on the repository setup, dataset integration, T1, T2, T3 and T4. This inc
 
 Muhammad Aqib Qureshi - 23i-0654 - GitHub: M-AQIB-QURESHI
 Worked on the group parameters header and README. Also completed T5 (degree-preserving double-edge swaps and degree checks), T6 (Z-score calculation using 47 randomized networks), T7 (graph generation) and T8 (department comparison).
+
+## T3 Hand-Worked Example
 
 <img width="1240" height="1755" alt="T3" src="https://github.com/user-attachments/assets/4c84d412-b190-43a3-a2cd-83bdf11c41cc" />
