@@ -1,19 +1,20 @@
 # Discrete's Project
 
 Group Members:
-Talha Bin Nasir - 23i-0830
-Muhammad Aqib Qureshi - 23i-0654
-Section B
+
+- Talha Bin Nasir - 23i-0830
+- Muhammad Aqib Qureshi - 23i-0654
+- Section B
 
 ## Parameters
 
-R = 1484 (830 + 654)
-Pair index = 1484 % 190 = 154 -> (11, 12) in top-20 list
-Department A = 13 (26 nodes, 279 edges)
-Department B = 16 (25 nodes, 236 edges)
-Random networks = 20 + (1484 % 31) = 47
-Swap multiplier = 5 + (1484 mod 6) = 7 (1953 attempts for dept 13, 1652 for dept 16)
-Seed = 1484
+- R = 1484 (830 + 654)
+- Pair index = 1484 % 190 = 154 -> (11, 12) in top-20 list
+- Department A = 13 (26 nodes, 279 edges)
+- Department B = 16 (25 nodes, 236 edges)
+- Random networks = 20 + (1484 % 31) = 47
+- Swap multiplier = 5 + (1484 mod 6) = 7 (1953 attempts for dept 13, 1652 for dept 16)
+- Seed = 1484
 
 ## How to run
 
@@ -46,11 +47,11 @@ Department 13 and Department 16 have noticeably different internal communication
 
 ## Contributions
 
-Talha Bin Nasir - 23i-0830 - GitHub: TB-NAsir
-Worked on the repository setup, dataset integration, T1, T2, T3 and T4. This included data loading, cleaning, department ranking, parameter calculation, induced subgraphs, triad classification and triad counting.
+- Talha Bin Nasir - 23i-0830 - GitHub: TB-NAsir
+- Worked on the repository setup, dataset integration, T1, T2, T3 and T4. This included data loading, cleaning, department ranking, parameter calculation, induced subgraphs, triad classification and triad counting.
+- Muhammad Aqib Qureshi - 23i-0654 - GitHub: M-AQIB-QURESHI
+- Completed T5 (degree-preserving double-edge swaps and degree checks), T6 (Z-score calculation using 47 randomized networks), T7 (graph generation) and T8 (department comparison), Also created and managed the README.
 
-Muhammad Aqib Qureshi - 23i-0654 - GitHub: M-AQIB-QURESHI
-Worked on the group parameters header and README. Also completed T5 (degree-preserving double-edge swaps and degree checks), T6 (Z-score calculation using 47 randomized networks), T7 (graph generation) and T8 (department comparison).
 
 ## T3 Hand-Worked Example
 
